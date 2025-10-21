@@ -4,12 +4,18 @@ import {
   Bell, Target, Globe, Award, ArrowRight, Check, 
   MessageSquare, Mail, Phone, Building2, Star, ChevronRight 
 } from 'lucide-react';
+import Dashboard from './Dashboard';
 import './App.css';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
 
 function App() {
   const [showLeadForm, setShowLeadForm] = useState(false);
+  const [showLoginForm, setShowLoginForm] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(false);
+  const [authToken, setAuthToken] = useState(null);
+  const [loginFormData, setLoginFormData] = useState({ email: '', password: '' });
+  const [loginStatus, setLoginStatus] = useState('');
   const [leadFormData, setLeadFormData] = useState({
     name: '',
     email: '',
@@ -18,6 +24,31 @@ function App() {
     interest: 'Standard'
   });
   const [submitStatus, setSubmitStatus] = useState('');
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginStatus('submitting');
+    
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(loginFormData)
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        setAuthToken(data.access_token);
+        setShowLoginForm(false);
+        setShowDashboard(true);
+        setLoginStatus('');
+      } else {
+        setLoginStatus('error');
+      }
+    } catch (error) {
+      setLoginStatus('error');
+    }
+  };
 
   const handleLeadSubmit = async (e) => {
     e.preventDefault();

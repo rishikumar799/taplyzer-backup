@@ -286,21 +286,27 @@ function App() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: Building2, title: 'Business Professionals', desc: 'Entrepreneurs, consultants, executives' },
-              { icon: Users, title: 'Training Institutes', desc: 'Course leads and student enrollment' },
-              { icon: Target, title: 'Agencies & Startups', desc: 'Client acquisition and networking' },
-              { icon: Award, title: 'Doctors & Clinics', desc: 'Patient referrals and appointments' },
-              { icon: Globe, title: 'Real Estate Agents', desc: 'Property inquiries and closures' },
-              { icon: MessageSquare, title: 'Influencers & Speakers', desc: 'Brand collaborations and bookings' }
+              { icon: Building2, title: 'Business Professionals', desc: 'Entrepreneurs, consultants, executives', image: 'https://images.unsplash.com/photo-1709715357520-5e1047a2b691' },
+              { icon: Users, title: 'Training Institutes', desc: 'Course leads and student enrollment', image: 'https://images.unsplash.com/photo-1606857521015-7f9fcf423740' },
+              { icon: Target, title: 'Agencies & Startups', desc: 'Client acquisition and networking', image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952' },
+              { icon: Award, title: 'Doctors & Clinics', desc: 'Patient referrals and appointments', image: 'https://images.unsplash.com/photo-1616587656977-ac36a5a430bc' },
+              { icon: Globe, title: 'Real Estate Agents', desc: 'Property inquiries and closures', image: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg' },
+              { icon: MessageSquare, title: 'Influencers & Speakers', desc: 'Brand collaborations and bookings', image: 'https://images.unsplash.com/photo-1568992687947-868a62a9f521' }
             ].map((industry, idx) => (
               <div 
                 key={idx}
-                className="glass-white rounded-2xl p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-1"
+                className="glass-white rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-1"
                 data-testid={`industry-${idx}`}
               >
-                <industry.icon className="w-12 h-12 text-sky-blue mb-4" />
-                <h3 className="text-xl font-bold text-midnight-blue mb-2">{industry.title}</h3>
-                <p className="text-midnight-blue/70">{industry.desc}</p>
+                <div className="h-48 overflow-hidden relative">
+                  <img src={industry.image} alt={industry.title} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-midnight-blue/50"></div>
+                </div>
+                <div className="p-8">
+                  <industry.icon className="w-12 h-12 text-sky-blue mb-4" />
+                  <h3 className="text-xl font-bold text-midnight-blue mb-2">{industry.title}</h3>
+                  <p className="text-midnight-blue/70">{industry.desc}</p>
+                </div>
               </div>
             ))}
           </div>

@@ -559,6 +559,62 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* Login Modal */}
+      {showLoginForm && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowLoginForm(false)}>
+          <div className="glass-white rounded-3xl p-8 max-w-md w-full shadow-2xl" onClick={(e) => e.stopPropagation()} data-testid="login-form-modal">
+            <h3 className="text-3xl font-bold text-midnight-blue mb-2">Dashboard Login</h3>
+            <p className="text-midnight-blue/70 mb-6">Access your analytics and leads</p>
+            
+            <form onSubmit={handleLogin} className="space-y-4">
+              <input
+                type="email"
+                placeholder="Email Address *"
+                required
+                value={loginFormData.email}
+                onChange={(e) => setLoginFormData({...loginFormData, email: e.target.value})}
+                className="w-full px-4 py-3 rounded-xl border border-midnight-blue/20 focus:border-sky-blue focus:outline-none"
+                data-testid="login-form-email"
+              />
+              <input
+                type="password"
+                placeholder="Password *"
+                required
+                value={loginFormData.password}
+                onChange={(e) => setLoginFormData({...loginFormData, password: e.target.value})}
+                className="w-full px-4 py-3 rounded-xl border border-midnight-blue/20 focus:border-sky-blue focus:outline-none"
+                data-testid="login-form-password"
+              />
+
+              {loginStatus === 'error' && (
+                <p className="text-red-500 text-sm">Invalid email or password. Please try again.</p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loginStatus === 'submitting'}
+                className="w-full bg-sky-blue text-white py-3 rounded-xl font-semibold hover:bg-opacity-90 transition disabled:opacity-50"
+                data-testid="login-form-submit"
+              >
+                {loginStatus === 'submitting' ? 'Logging in...' : 'Login'}
+              </button>
+            </form>
+            
+            <button
+              onClick={() => setShowLoginForm(false)}
+              className="mt-4 text-midnight-blue/60 hover:text-midnight-blue transition w-full text-center"
+              data-testid="login-form-close"
+            >
+              Close
+            </button>
+
+            <p className="mt-6 text-sm text-midnight-blue/60 text-center">
+              Demo credentials: admin@taplyzer.com / admin123
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

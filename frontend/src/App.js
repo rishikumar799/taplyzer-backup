@@ -113,6 +113,13 @@ function App() {
               <a href="#features" className="text-midnight-blue hover:text-sky-blue transition">Features</a>
               <a href="#pricing" className="text-midnight-blue hover:text-sky-blue transition">Pricing</a>
               <a href="#industries" className="text-midnight-blue hover:text-sky-blue transition">Industries</a>
+              <button 
+                onClick={() => setShowLoginForm(true)}
+                className="text-sky-blue hover:text-midnight-blue transition font-medium"
+                data-testid="nav-login-btn"
+              >
+                Login
+              </button>
             </div>
             <button 
               onClick={() => setShowLeadForm(true)}

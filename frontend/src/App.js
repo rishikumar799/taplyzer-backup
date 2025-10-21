@@ -79,6 +79,10 @@ function App() {
     }
   };
 
+  if (showDashboard && authToken) {
+    return <Dashboard token={authToken} onBack={() => setShowDashboard(false)} />;
+  }
+
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}

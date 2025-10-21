@@ -134,18 +134,24 @@ function App() {
 
           <div className="grid md:grid-cols-3 gap-12">
             {[
-              { step: 1, icon: Smartphone, title: 'Tap', desc: 'Tap your Taplyzer card on any phone' },
-              { step: 2, icon: Share2, title: 'Connect', desc: 'Instantly share your digital profile, links & contacts' },
-              { step: 3, icon: TrendingUp, title: 'Grow', desc: 'Capture leads, get analytics, and close deals faster' }
+              { step: 1, icon: Smartphone, title: 'Tap', desc: 'Tap your Taplyzer card on any phone', image: 'https://images.unsplash.com/photo-1754494977432-425fb917df70' },
+              { step: 2, icon: Share2, title: 'Connect', desc: 'Instantly share your digital profile, links & contacts', image: 'https://images.unsplash.com/photo-1628891439478-c613e85af7d6' },
+              { step: 3, icon: TrendingUp, title: 'Grow', desc: 'Capture leads, get analytics, and close deals faster', image: 'https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b' }
             ].map((item) => (
               <div key={item.step} className="text-center group" data-testid={`how-it-works-step-${item.step}`}>
-                <div className="glass-blue rounded-2xl p-8 hover:shadow-2xl transition duration-500 transform hover:-translate-y-2">
-                  <div className="w-20 h-20 bg-sky-blue rounded-full flex items-center justify-center mx-auto mb-6 group-hover:animate-glow">
-                    <item.icon className="w-10 h-10 text-white" />
+                <div className="glass-blue rounded-2xl overflow-hidden hover:shadow-2xl transition duration-500 transform hover:-translate-y-2">
+                  <div className="h-48 overflow-hidden relative">
+                    <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-sky-blue/30"></div>
                   </div>
-                  <div className="text-6xl font-bold text-sky-blue/20 mb-4">{item.step}</div>
-                  <h3 className="text-2xl font-bold text-midnight-blue mb-3">{item.title}</h3>
-                  <p className="text-midnight-blue/70">{item.desc}</p>
+                  <div className="p-8">
+                    <div className="w-20 h-20 bg-sky-blue rounded-full flex items-center justify-center mx-auto mb-6 group-hover:animate-glow -mt-16 relative z-10 border-4 border-white">
+                      <item.icon className="w-10 h-10 text-white" />
+                    </div>
+                    <div className="text-6xl font-bold text-sky-blue/20 mb-4">{item.step}</div>
+                    <h3 className="text-2xl font-bold text-midnight-blue mb-3">{item.title}</h3>
+                    <p className="text-midnight-blue/70">{item.desc}</p>
+                  </div>
                 </div>
               </div>
             ))}

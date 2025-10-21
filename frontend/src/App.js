@@ -52,6 +52,15 @@ function App() {
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative min-h-screen bg-gradient-sky overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <img 
+            src="https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5" 
+            alt="Technology Background" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+        
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-20 left-10 w-72 h-72 bg-sky-blue/20 rounded-full blur-3xl animate-float"></div>

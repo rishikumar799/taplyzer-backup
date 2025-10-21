@@ -323,9 +323,9 @@ function App() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { name: 'Sarah Johnson', role: 'Business Consultant', company: 'Growth Labs', rating: 5, text: 'Taplyzer transformed how I network. I capture 10x more leads at events!' },
-              { name: 'Michael Chen', role: 'Real Estate Agent', company: 'Prime Properties', rating: 5, text: 'The instant WhatsApp alerts mean I never miss a hot lead. Game changer!' },
-              { name: 'Priya Sharma', role: 'Training Institute Owner', company: 'EduMaster', rating: 5, text: 'Analytics help us track which courses get the most interest. Brilliant!' }
+              { name: 'Sarah Johnson', role: 'Business Consultant', company: 'Growth Labs', rating: 5, text: 'Taplyzer transformed how I network. I capture 10x more leads at events!', image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2' },
+              { name: 'Michael Chen', role: 'Real Estate Agent', company: 'Prime Properties', rating: 5, text: 'The instant WhatsApp alerts mean I never miss a hot lead. Game changer!', image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a' },
+              { name: 'Priya Sharma', role: 'Training Institute Owner', company: 'EduMaster', rating: 5, text: 'Analytics help us track which courses get the most interest. Brilliant!', image: 'https://images.unsplash.com/photo-1629425733761-caae3b5f2e50' }
             ].map((testimonial, idx) => (
               <div 
                 key={idx}
@@ -339,7 +339,9 @@ function App() {
                 </div>
                 <p className="text-midnight-blue/80 mb-6 italic">"{testimonial.text}"</p>
                 <div className="flex items-center">
-                  <div className="w-12 h-12 bg-gradient-to-br from-sky-blue to-midnight-blue rounded-full mr-4"></div>
+                  <div className="w-12 h-12 rounded-full mr-4 overflow-hidden">
+                    <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
+                  </div>
                   <div>
                     <h4 className="font-bold text-midnight-blue">{testimonial.name}</h4>
                     <p className="text-sm text-midnight-blue/60">{testimonial.role}</p>
